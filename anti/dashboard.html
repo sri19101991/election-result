@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>சட்டமன்ற தேர்தல் 2026 - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #2a0000;
+            --bg-gradient: radial-gradient(circle at center, #6b0000 0%, #1a0000 100%);
+            --panel-bg: linear-gradient(180deg, rgba(120, 0, 0, 0.95) 0%, rgba(50, 0, 0, 0.95) 100%);
+            --panel-border: #d4af37;
+            --gold: #d4af37;
+            --gold-light: #ffea75;
+            --gold-gradient: linear-gradient(180deg, #ffea75 0%, #d4af37 50%, #aa7c11 100%);
+            --text-light: #ffffff;
+            --row-bg: rgba(0, 0, 0, 0.4);
+            --row-border: rgba(212, 175, 55, 0.3);
+            --box-bg: #1a0000;
+            --box-border: #d4af37;
+
+            --color-dmk-red: #cc0000;
+            --color-dmk-black: #000000;
+            --color-admk-green: #008000;
+            --color-tvk-yellow: #ffd700;
+            --color-ntk-green: #00a000;
+            --color-bjp-orange: #ff9933;
+            --color-cong-green: #138808;
+            --color-comm-red: #d30000;
+            --color-tmc-blue: #0047b3;
+            --color-others: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Tamil', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard {
+            width: 1920px;
+            height: 1080px;
+            position: relative;
+            background: var(--bg-gradient);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 0, 0, 0.15) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.02) 0px, rgba(0, 0, 0, 0.02) 2px, transparent 2px, transparent 8px);
+        }
+
+        /* HEADER */
+        .header {
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            background: #ff0000;
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            padding: 5px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+            border: 2px solid #fff;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        .datetime-badge {
+            position: absolute;
+            top: 22px;
+            left: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .datetime-badge .date-display,
+        .datetime-badge .time-display {
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--gold-light);
+            font-size: 22px;
+            font-weight: 700;
+            padding: 6px 20px;
+            border-radius: 8px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3), inset 0 0 8px rgba(0, 0, 0, 0.6);
+            letter-spacing: 1px;
+            font-family: Arial, sans-serif;
+        }
+
+        .datetime-badge .time-display {
+            font-size: 26px;
+            min-width: 130px;
+            text-align: center;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            animation: blink 1s infinite alternate;
+        }
+
+        @keyframes blink {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0.3;
+            }
+        }
+
+        .main-title {
+            font-size: 68px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow:
+                3px 3px 0px #4a0000,
+                6px 6px 0px #2a0000,
+                0 0 30px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            animation: breakingTitle 10s ease-in-out infinite;
+        }
+
+        @keyframes breakingTitle {
+            0% {
+                transform: scale(1);
+                text-shadow:
+                    3px 3px 0px #4a0000,
+                    6px 6px 0px #2a0000,
+                    0 0 30px rgba(0, 0, 0, 0.8);
+                color: #ffffff;
+            }
+            3% {
+                transform: scale(1.08);
+                text-shadow:
+                    3px 3px 0px #4a0000,
+                    6px 6px 0px #2a0000,
+                    0 0 40px rgba(255, 234, 117, 0.9),
+                    0 0 80px rgba(255, 200, 0, 0.5);
+                color: #fff8dc;
+            }
+            6% {
+                transform: scale(1);
+                text-shadow:
+                    3px 3px 0px #4a0000,
+                    6px 6px 0px #2a0000,
+                    0 0 20px rgba(255, 234, 117, 0.6);
+                color: #ffffff;
+            }
+            9% {
+                transform: scale(1.05);
+                text-shadow:
+                    3px 3px 0px #4a0000,
+                    6px 6px 0px #2a0000,
+                    0 0 50px rgba(255, 0, 0, 0.7),
+                    0 0 100px rgba(255, 50, 0, 0.3);
+                color: #ffe8e8;
+            }
+            12% {
+                transform: scale(1);
+                text-shadow:
+                    3px 3px 0px #4a0000,
+                    6px 6px 0px #2a0000,
+                    0 0 30px rgba(0, 0, 0, 0.8);
+                color: #ffffff;
+            }
+            100% {
+                transform: scale(1);
+                text-shadow:
+                    3px 3px 0px #4a0000,
+                    6px 6px 0px #2a0000,
+                    0 0 30px rgba(0, 0, 0, 0.8);
+                color: #ffffff;
+            }
+        }
+
+
+
+        /* CONTENT GRID */
+        .content-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 25px;
+            padding: 10px 40px 20px 40px;
+            min-height: 0;
+        }
+
+        .state-panel {
+            background: var(--panel-bg);
+            border: 3px solid var(--panel-border);
+            border-radius: 16px;
+            box-shadow:
+                0 15px 30px rgba(0, 0, 0, 0.6),
+                inset 0 0 30px rgba(0, 0, 0, 0.4),
+                0 0 15px rgba(212, 175, 55, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .state-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* HEADER OF PANELS */
+        .panel-header {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .panel-header h2 {
+            font-size: 52px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px #000;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .small-panel .panel-header h2 {
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+
+        .seat-count {
+            display: inline-block;
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .small-panel .seat-count {
+            font-size: 22px;
+        }
+
+        .seat-count span {
+            color: var(--gold-light);
+            font-size: 36px;
+            font-weight: 900;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .small-panel .seat-count span {
+            font-size: 28px;
+        }
+
+        /* PARTY ROWS */
+        .party-list-container {
+            flex: 1;
+            margin: 0 25px 25px 25px;
+            background: var(--row-bg);
+            border: 2px solid var(--row-border);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .small-panel .party-list-container {
+            margin: 0 15px 15px 15px;
+        }
+
+        .party-row {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.15);
+            flex: 1;
+            /* Automatically stretches to fill vertical space */
+        }
+
+        .small-panel .party-row {
+            padding: 10px 15px;
+        }
+
+        .party-row:last-child {
+            border-bottom: none;
+        }
+
+        /* ICONS */
+        .party-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.3);
+            border: 2px solid #fff;
+            flex-shrink: 0;
+        }
+
+        .small-panel .party-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 24px;
+            border: 1.5px solid #fff;
+        }
+
+        /* Icon Colors */
+        .icon-dmk {
+            background: linear-gradient(180deg, var(--color-dmk-red) 50%, var(--color-dmk-black) 50%);
+        }
+
+        .icon-admk {
+            background: var(--color-admk-green);
+        }
+
+        .icon-tvk {
+            background: linear-gradient(180deg, var(--color-dmk-red) 50%, var(--color-tvk-yellow) 50%);
+        }
+
+        .icon-ntk {
+            background: var(--color-ntk-green);
+        }
+
+        .icon-bjp {
+            background: var(--color-bjp-orange);
+        }
+
+        .icon-cong {
+            background: linear-gradient(180deg, #ff9933 33%, #ffffff 33%, #ffffff 66%, var(--color-cong-green) 66%);
+        }
+
+        .icon-comm {
+            background: var(--color-comm-red);
+        }
+
+        .icon-tmc {
+            background: linear-gradient(135deg, #24b04b, #ffffff, #0072c6);
+        }
+
+        .icon-oth {
+            background: var(--color-others);
+        }
+
+        .party-name {
+            flex: 1;
+            font-size: 34px;
+            font-weight: 800;
+            margin-left: 25px;
+            color: #ffffff;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .small-panel .party-name {
+            font-size: 24px;
+            margin-left: 15px;
+        }
+
+        /* RESULT BOX */
+        .result-box {
+            width: 80px;
+            height: 55px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold-light);
+            font-size: 36px;
+            font-weight: 900;
+            text-shadow: 0 0 5px rgba(255, 234, 117, 0.5);
+            font-family: Arial, sans-serif;
+        }
+
+        .small-panel .result-box {
+            width: 60px;
+            height: 40px;
+            font-size: 26px;
+            border-width: 1.5px;
+            border-radius: 6px;
+        }
+
+        /* RIGHT PANELS GRID */
+        .right-panels-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 15px;
+            min-height: 0;
+        }
+
+        /* TICKER */
+        .ticker-container {
+            width: 100%;
+            height: 60px;
+            flex-shrink: 0;
+            background: linear-gradient(90deg, #1a0000, #3e0000, #1a0000);
+            border-top: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        .ticker-title {
+            background: linear-gradient(180deg, var(--color-dmk-red) 0%, #800000 100%);
+            color: white;
+            font-size: 26px;
+            font-weight: 800;
+            padding: 0 40px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+            border-right: 3px solid var(--gold);
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.8);
+            white-space: nowrap;
+            letter-spacing: 1px;
+        }
+
+        .ticker-title::after {
+            content: '';
+            position: absolute;
+            right: -15px;
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background: inherit;
+            transform: skewX(-20deg);
+            z-index: -1;
+            border-right: 3px solid var(--gold);
+        }
+
+        .ticker-track {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            padding-left: 100%;
+            flex-shrink: 0;
+            animation: tickerScroll 30s linear infinite;
+        }
+
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 700;
+            padding: 0 50px;
+            position: relative;
+        }
+
+        .ticker-item::after {
+            content: '♦';
+            color: var(--gold);
+            position: absolute;
+            right: 0;
+            font-size: 20px;
+            text-shadow: 0 0 5px var(--gold-light);
+        }
+
+        .ticker-item:last-child::after {
+            content: '';
+        }
+
+        .ticker-party {
+            color: white;
+            margin-right: 15px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .ticker-status {
+            color: var(--gold-light);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 5px 15px;
+            border-radius: 6px;
+            border: 1px solid var(--gold);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.8);
+        }
+
+        @keyframes tickerScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* FOOTER */
+        .footer {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div class="live-badge"><span class="dot"></span> LIVE</div>
+            <div class="datetime-badge">
+                <span class="date-display" id="dateDisplay"></span>
+                <span class="time-display" id="timeDisplay"></span>
+            </div>
+            <h1 class="main-title">சட்டமன்ற தேர்தல் 2026</h1>
+        </header>
+        <main class="content-grid">
+            <!-- LEFT PANEL: TAMIL NADU -->
+            <div class="state-panel">
+                <div class="panel-header">
+                    <h2>தமிழகம்</h2>
+                    <div class="seat-count">மொத்த தொகுதி - <span>234</span></div>
+                </div>
+                <div class="party-list-container">
+                    <div class="party-row">
+                        <div class="party-icon icon-admk">🌿</div>
+                        <div class="party-name">அதிமுக+</div>
+                        <div class="result-box" data-key="tamilnadu_admk">-</div>
+                    </div>
+                    <div class="party-row">
+                        <div class="party-icon icon-dmk">🌅</div>
+                        <div class="party-name">திமுக+</div>
+                        <div class="result-box" data-key="tamilnadu_dmk">-</div>
+                    </div>
+                    <div class="party-row">
+                        <div class="party-icon icon-tvk">⭐</div>
+                        <div class="party-name">தவெக</div>
+                        <div class="result-box" data-key="tamilnadu_tvk">-</div>
+                    </div>
+                    <div class="party-row">
+                        <div class="party-icon icon-ntk">🎤</div>
+                        <div class="party-name">நாதக</div>
+                        <div class="result-box" data-key="tamilnadu_ntk">-</div>
+                    </div>
+                    <div class="party-row">
+                        <div class="party-icon icon-oth">👥</div>
+                        <div class="party-name">மற்றவை</div>
+                        <div class="result-box" data-key="tamilnadu_oth">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANELS -->
+            <div class="right-panels-grid">
+
+                <!-- PUDUCHERRY -->
+                <div class="state-panel small-panel">
+                    <div class="panel-header">
+                        <h2>புதுச்சேரி</h2>
+                        <div class="seat-count">மொத்த தொகுதி - <span>30</span></div>
+                    </div>
+                    <div class="party-list-container">
+                        <div class="party-row">
+                            <div class="party-icon icon-admk">🌿</div>
+                            <div class="party-name">அதிமுக+</div>
+                            <div class="result-box" data-key="puducherry_admk">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-dmk">🌅</div>
+                            <div class="party-name">திமுக+</div>
+                            <div class="result-box" data-key="puducherry_dmk">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-tvk">⭐</div>
+                            <div class="party-name">தவெக+</div>
+                            <div class="result-box" data-key="puducherry_tvk">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-ntk">🎤</div>
+                            <div class="party-name">நாதக</div>
+                            <div class="result-box" data-key="puducherry_ntk">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KERALA -->
+                <div class="state-panel small-panel">
+                    <div class="panel-header">
+                        <h2>கேரளா</h2>
+                        <div class="seat-count">மொத்த தொகுதி - <span>140</span></div>
+                    </div>
+                    <div class="party-list-container">
+                        <div class="party-row">
+                            <div class="party-icon icon-comm">☭</div>
+                            <div class="party-name">கம்யூ+</div>
+                            <div class="result-box" data-key="kerala_comm">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-cong">✋</div>
+                            <div class="party-name">காங்+</div>
+                            <div class="result-box" data-key="kerala_cong">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-bjp">🪷</div>
+                            <div class="party-name">பாஜக+</div>
+                            <div class="result-box" data-key="kerala_bjp">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-oth">👥</div>
+                            <div class="party-name">மற்றவை</div>
+                            <div class="result-box" data-key="kerala_oth">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASSAM -->
+                <div class="state-panel small-panel">
+                    <div class="panel-header">
+                        <h2>அசாம்</h2>
+                        <div class="seat-count">மொத்த தொகுதி - <span>126</span></div>
+                    </div>
+                    <div class="party-list-container">
+                        <div class="party-row">
+                            <div class="party-icon icon-cong">✋</div>
+                            <div class="party-name">காங்+</div>
+                            <div class="result-box" data-key="assam_cong">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-bjp">🪷</div>
+                            <div class="party-name">பாஜக+</div>
+                            <div class="result-box" data-key="assam_bjp">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-oth">👥</div>
+                            <div class="party-name">மற்றவை</div>
+                            <div class="result-box" data-key="assam_oth">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEST BENGAL -->
+                <div class="state-panel small-panel">
+                    <div class="panel-header">
+                        <h2>மேற்கு வங்கம்</h2>
+                        <div class="seat-count">மொத்த தொகுதி - <span>294</span></div>
+                    </div>
+                    <div class="party-list-container">
+                        <div class="party-row">
+                            <div class="party-icon icon-bjp">🪷</div>
+                            <div class="party-name">பாஜக</div>
+                            <div class="result-box" data-key="westbengal_bjp">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-tmc">🌸</div>
+                            <div class="party-name">டிஎம்சி</div>
+                            <div class="result-box" data-key="westbengal_tmc">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-cong">✋</div>
+                            <div class="party-name">காங்</div>
+                            <div class="result-box" data-key="westbengal_cong">-</div>
+                        </div>
+                        <div class="party-row">
+                            <div class="party-icon icon-comm">☭</div>
+                            <div class="party-name">கம்யூ</div>
+                            <div class="result-box" data-key="westbengal_comm">-</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- SCROLLING TICKER -->
+        <div class="ticker-container">
+            <div class="ticker-title">முன்னிலை நிலவரம்</div>
+            <div class="ticker-track" id="tickerTrack"></div>
+        </div>
+
+
+
+
+    </div>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBwXIE9jtbiSJH1vlGrWV7dj5JaC9SOBks",
+            authDomain: "dmrelection-d6e32.firebaseapp.com",
+            databaseURL: "https://dmrelection-d6e32-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "dmrelection-d6e32",
+            storageBucket: "dmrelection-d6e32.firebasestorage.app",
+            messagingSenderId: "1010339324429",
+            appId: "1:1010339324429:web:cab9e87346e84e8344eb44",
+            measurementId: "G-B0VT106Z7L"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Date & Time
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('dateDisplay').textContent = now.toLocaleDateString('ta-IN', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+            document.getElementById('timeDisplay').textContent = now.toLocaleTimeString('ta-IN', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            });
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // Election Data — real-time listener
+        onValue(ref(db, 'electionData'), (snapshot) => {
+            const data = snapshot.val() || {};
+            document.querySelectorAll('.result-box[data-key]').forEach(box => {
+                const key = box.dataset.key;
+                const won = data[key + '_won'] || '';
+                const lead = data[key + '_lead'] || '';
+                if (won || lead) {
+                    const total = (parseInt(won) || 0) + (parseInt(lead) || 0);
+                    box.textContent = total;
+                } else {
+                    box.textContent = '-';
+                }
+            });
+        });
+
+        // Ticker — real-time listener
+        onValue(ref(db, 'tickerText'), (snapshot) => {
+            const text = snapshot.val() || '';
+            const track = document.getElementById('tickerTrack');
+            if (!text.trim()) {
+                track.innerHTML = '<div class="ticker-item"><span class="ticker-party">தரவு எதுவும் உள்ளிடவில்லை...</span></div>';
+                return;
+            }
+            const lines = text.split('\n').filter(l => l.trim());
+            track.innerHTML = lines.map(line => {
+                const highlighted = line.trim().replace(/முன்னிலை|வெற்றி/g, match => `<span style="color:#ffea75;text-shadow:0 0 8px rgba(255,234,117,0.6);">${match}</span>`);
+                return `<div class="ticker-item"><span class="ticker-party">${highlighted}</span></div>`;
+            }).join('');
+        });
+    </script>
+</body>
+
+</html>
